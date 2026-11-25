@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Philadelphos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#fbf5e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Philadelphos">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ecdd;--surf:#fffaf1;--ink:#3b2a14;--mut:#7a6648;--line:#e3d3b8;--acc:#8f5c12;--logo:#966422;--onacc:#fff8ec;--tint:#efe0c4;--ok:#2f6b3f;--okbg:#e0efdf;--bad:#9e2a1f;--badbg:#f6dcd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1610;--surf:#2a2117;--ink:#f1e3c8;--mut:#bba988;--line:#473a28;--acc:#dcaa4f;--logo:#dcaa4f;--onacc:#1c1610;--tint:#3a2e1d;--ok:#8fd19e;--okbg:#1d3524;--bad:#ff9d8f;--badbg:#44221d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1610;--surf:#2a2117;--ink:#f1e3c8;--mut:#bba988;--line:#473a28;--acc:#dcaa4f;--logo:#dcaa4f;--onacc:#1c1610;--tint:#3a2e1d;--ok:#8fd19e;--okbg:#1d3524;--bad:#ff9d8f;--badbg:#44221d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;min-height:100vh}
+#app{max-width:640px;margin:0 auto;padding:0 16px 96px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1.15}h1{font-size:34px;font-weight:700;margin-top:10px}h2{font-size:24px;font-weight:700;margin:22px 0 8px}h3{font-size:21px;font-weight:700}
+.brand{text-align:center;padding:16px 0 4px;color:var(--logo)}.brand svg{fill:currentColor}
+.wm{font:700 clamp(19px,6vw,27px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.38em;margin:10px -.38em 0 0}
+.demo{background:var(--tint);border-radius:0 0 10px 10px;padding:6px 12px;margin:0 -16px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo select{font:inherit;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.sub{color:var(--mut);font-size:15px}.hint{font-size:14px;color:var(--mut);margin-top:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.chips.wrap{flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.day{margin:20px 0 6px;font:700 13px "Source Sans 3",sans-serif;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.ev{display:flex;gap:12px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}.ev .t{min-width:56px;font-weight:700;color:var(--acc)}.ev .b{flex:1}
+.feat{border:2px solid var(--acc)}
+.tag{display:inline-block;font-size:13px;border-radius:5px;padding:1px 8px;margin:6px 6px 0 0;background:var(--tint);color:var(--ink)}
+.tag.gold{color:var(--acc);font-weight:600}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.btn{font:inherit;font-weight:600;border-radius:6px;padding:10px 16px;border:1px solid var(--acc);background:var(--acc);color:var(--onacc);cursor:pointer}
+.btn.alt{background:transparent;color:var(--acc)}.btn.bad{background:transparent;color:var(--bad);border-color:var(--bad)}.btn.sm{padding:5px 10px;font-size:15px}.btn.big{width:100%;margin-top:10px;padding:14px}
+.link{border:0;background:none;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}label.chk{display:flex;gap:8px;font-weight:400;margin:6px 0 0;align-items:center}
+input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}input[type=checkbox]{width:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fix{flex:none}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surf);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bar div{display:flex;max-width:640px;width:100%}
+nav.bar button{flex:1;border:0;background:none;font:inherit;font-size:12px;padding:12px 1px;color:var(--mut);cursor:pointer}
+nav.bar button[aria-current=page]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:12px 0;overflow-x:auto}.tabs button{border:0;background:none;font:inherit;padding:8px 12px;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--acc)}
+.back{border:0;background:none;color:var(--acc);font:inherit;padding:14px 0 4px;cursor:pointer}
+.mem{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.mem:last-child{border:0}.acts{display:flex;gap:6px;flex-wrap:wrap}
+.stepper{display:inline-flex;align-items:center;gap:10px}.stepper button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:18px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:15px;z-index:30;max-width:90%}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}.msg{padding:8px 0;border-bottom:1px solid var(--line)}.msg:last-child{border:0}
+.post{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none}.gal{display:flex;gap:8px;overflow-x:auto;margin:12px 0}.gal img{height:170px;border-radius:8px}
+.thumbs{display:flex;gap:10px;margin-top:6px}.thumbs div{position:relative}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px}.thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.pre{white-space:pre-line}details summary{cursor:pointer;font-weight:600;margin:16px 0 4px;color:var(--acc)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400;margin:0}
+.emo{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.emo button{border:1px solid var(--line);background:var(--surf);border-radius:6px;font-size:20px;padding:2px 6px;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(25,15,5,.78);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.ov .card{max-width:480px;width:100%;margin:0}
+ol.ch{padding-left:20px}ol.ch li{margin-bottom:10px}.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const L=(f,e)=>S.lang==='en'&&e?e:f;
+const loc=()=>S.lang==='en'?'en-GB':'fr-FR';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=['out','meal','cult','sport','pray'];
+const CL=c=>({out:L('Sortie','Outing'),meal:L('Repas','Meal'),cult:'Culture',sport:'Sport',pray:L('Prière','Prayer')}[c]||c);
+const VIS=()=>({open:L('Ouvert à tous','Open to all'),request:L('Sur demande','On request'),invite:L('Sur invitation','Invitation only')});
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(new Date()),TOM=(()=>{const d=new Date();d.setDate(d.getDate()+1);return iso(d)})();
+const REC=/type=recovery/.test(location.hash);
+const EMO=['😊','😉','🙏','❤️','🎉','☕','🍽️','⛰️','📅','📍','🕖','💰','👋','✨'];
+const newDraft=()=>({date:TOM,end:'',time:'',multi:false,title:'',tags:[],txt:'',place:'',price:'',cap:'',vis:'open',posters:[]});
+const newSu=()=>({fn:'',ln:'',em:'',pw:'',ph:'',how:'',cd:'',ck:false});
+const S={lang:ls('lang')==='en'?'en':'fr',view:'loading',role:'member',me:null,price:'all',cat:'all',open:null,atab:'reports',n:1,mail:false,back:'login',lv:'',edit:null,q:'',recover:REC,
+prefs:{eve:true,tom:true,boost:true,sound:false,digest:'daily',cats:[]},d:newDraft(),su:newSu(),li:{em:'',pw:''},bc:[],notes:[],
+events:[],reg:{},regsBy:{},comments:{},reports:[],pending:[],team:[],log:[],dir:{},all:{}};
+const sb=window.supabase.createClient(window.PHILA.url,window.PHILA.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const nm=id=>{const m=S.dir[id]||S.all[id];return m?m.first_name+' '+((m.last_name||' ')[0])+'.':'?'};
+const full=id=>{const m=S.dir[id]||S.all[id];return m?m.first_name+' '+m.last_name:'?'};
+const fmtD=d=>new Date(d+'T12:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
+const fmtS=d=>new Date(d+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const multi=e=>e.end&&e.end!==e.date;
+const rng=e=>multi(e)?L('Du ','From ')+fmtS(e.date)+L(' au ',' to ')+fmtS(e.end):fmtD(e.date);
+const cnt=e=>e.cap>=99?e.going:e.going+'/'+e.cap;
+const isAdm=()=>S.role!=='member';
+const mine=e=>S.reg[e.id]&&S.reg[e.id].status==='in';
+function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)}
+function tags(e){return `${e.boost?'<span class="tag gold">★ Philadelphos</span>':''}<span class="tag ${e.price?'gold':'ok'}">${e.price?e.price+' $':L('Gratuit','Free')}</span><span class="tag">${VIS()[e.vis]}</span>${e.tags.map(c=>`<span class="tag">${CL(c)}</span>`).join('')}${multi(e)?`<span class="tag">${rng(e)}</span>`:''}`}
+const brand=big=>`<div class="brand" role="img" aria-label="Philadelphos"><svg width="${big?54:42}" viewBox="4 4 111.6 117" aria-hidden="true"><path d="M59.8 5.1 111.6 31H8z"/><rect x="8" y="30" width="103.6" height="4"/><rect x="16" y="38" width="87.6" height="6"/><rect x="21.8" y="46" width="10" height="50"/><rect x="43.8" y="46" width="10" height="50"/><rect x="65.8" y="46" width="10" height="50"/><rect x="87.8" y="46" width="10" height="50"/><rect x="15" y="98" width="89.6" height="7.6"/><rect x="7" y="108" width="105.6" height="12"/></svg><div class="wm">PHILADELPHOS</div></div>`;
+function demoBar(){return ''}
+function nav(){const n=S.reports.length+S.pending.length+S.events.filter(e=>e.mod==='review').length,t=[['agenda','Agenda'],['create',L('Créer','New')],['mine',L('Mes sorties','My events')],['settings',L('Réglages','Settings')],['dir',L('Annuaire','Directory')]];if(isAdm())t.push(['admin','Admin'+(n?' ('+n+')':'')]);
+return `<nav class="bar" aria-label="Navigation"><div>${t.map(([k,l])=>`<button data-act="go" data-v="${k}"${S.view===k||(S.view==='detail'&&k==='agenda')?' aria-current="page"':''}>${l}</button>`).join('')}</div></nav>`}
+const ovl=()=>{const b=S.bc[0];return `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="bt"><div class="card"><div class="sub">${L('Message de l’administration','Message from the administration')}${S.bc.length>1?' (1/'+S.bc.length+')':''}</div><h2 id="bt" style="margin-top:6px">${esc(b.t)}</h2><p class="pre">${esc(b.x)}</p><button class="btn big" data-act="ack">${L('J’ai lu et compris','I have read and understood')}</button></div></div>`};
+
+function vSignup(){const u=S.su,f=(k,l,ty,h)=>`<label for="${k}">${l}</label><input id="${k}" type="${ty||'text'}" data-s="${k}" value="${esc(u[k])}">${h?`<div class="hint">${h}</div>`:''}`;
+return brand()+`<h1>${L('Rejoindre Philadelphos','Join Philadelphos')}</h1><p class="sub">${L('Chaque inscription est validée par nos modérateurs.','Every registration is reviewed by our moderators.')}</p><div class="card">
+<div class="row"><div>${f('fn',L('Prénom','First name'))}</div><div>${f('ln',L('Nom','Last name'))}</div></div>
+${f('em',L('Adresse e-mail','Email address'),'email',L('Un lien de connexion vous sera envoyé : pas de mot de passe à retenir.','We will email you a sign-in link: no password to remember.'))}
+${f('pw',L('Mot de passe (8 caractères minimum)','Password (8 characters minimum)'),'password')}
+${f('ph',L('Numéro de téléphone','Phone number'),'tel',L('Obligatoire. Visible uniquement des administrateurs, jamais des autres membres : il sert à vérifier que chaque compte correspond à une vraie personne.','Required. Visible to administrators only, never to other members: it helps us check that each account belongs to a real person.'))}
+<label for="how">${L('Comment ou par qui avez-vous connu Philadelphos ?','How, or through whom, did you hear about Philadelphos?')}</label><textarea id="how" rows="2" data-s="how">${esc(u.how)}</textarea><div class="hint">${L('Obligatoire : nous n’accueillons que des personnes connues du groupe.','Required: we only welcome people known to the group.')}</div>
+${f('cd',L('Code d’invitation','Invitation code'),'text',L('Communiqué par les administrateurs.','Provided by the administrators.'))}
+<label class="chk" style="margin-top:16px"><input type="checkbox" data-s="ck"${u.ck?' checked':''}>${L('J’accepte la charte de la communauté, et que mon nom et mon adresse e-mail figurent dans l’annuaire des membres.','I accept the community charter, and that my name and email address appear in the member directory.')}</label>
+<button class="link" data-act="charter">${L('Lire la charte','Read the charter')}</button>
+<p id="er" role="alert" style="color:var(--bad);margin:6px 0"></p><button class="btn big" data-act="signup">${L('Envoyer ma demande','Send my request')}</button><p style="text-align:center;margin:8px 0 0"><button class="link" data-act="go" data-v="login">${L('J’ai déjà un compte','I already have an account')}</button></p></div>`}
+const CH={fr:['Respect : nous nous traitons avec courtoisie et bienveillance, sans moquerie ni propos blessants.','Fraternité : Philadelphos rassemble. Chacun est accueilli sans distinction d’origine, de confession ou de milieu.','Décence : annonces, images et commentaires restent convenables et respectueux des sensibilités de chacun.','Neutralité : pas de polémique partisane, de prosélytisme ni de publicité commerciale.','Honnêteté : date, lieu et prix annoncés sont exacts ; tout changement est signalé aux inscrits.','Engagement : si l’on s’inscrit, on vient ; sinon, on annule à temps pour libérer la place.','Vie privée : le nom et l’adresse e-mail des membres figurent dans l’annuaire, visible des seuls membres ; ils ne doivent jamais servir hors Philadelphos (ni démarchage, ni diffusion). Le numéro de téléphone n’est visible que des administrateurs.','Modération : les modérateurs peuvent masquer une annonce, la supprimer, avertir ou suspendre un membre, en indiquant le motif. Une annonce masquée peut être corrigée puis republiée avec l’accord d’un administrateur ; une annonce supprimée doit être entièrement réécrite. Seul l’administrateur en chef peut bannir.'],
+en:['Respect: we treat one another with courtesy and kindness, with no mockery or hurtful remarks.','Fellowship: Philadelphos brings people together. Everyone is welcome regardless of origin, faith or background.','Decency: announcements, images and comments stay appropriate and mindful of everyone’s sensitivities.','Neutrality: no partisan controversy, proselytising or commercial advertising.','Honesty: the date, place and price announced are accurate; any change is reported to those signed up.','Commitment: if you sign up, you come; otherwise, cancel in time to free your place.','Privacy: members’ names and email addresses appear in the directory, visible to members only; they must never be used outside Philadelphos (no solicitation, no forwarding). Phone numbers are visible to administrators only.','Moderation: moderators may hide or delete an announcement, warn or suspend a member, stating the reason. A hidden announcement may be corrected and resubmitted with an administrator’s approval; a deleted one must be rewritten from scratch. Only the chief administrator can ban a member.']};
+function vCharter(){return brand()+`<button class="back" data-act="go" data-v="${S.back}">← ${L('Retour','Back')}</button><h1>${L('Charte de la communauté','Community charter')}</h1><div class="card"><ol class="ch">${CH[S.lang].map(x=>`<li>${x}</li>`).join('')}</ol></div>`}
+
+function remind(){const t=S.events.filter(e=>!e.hidden&&e.date===TOM&&(S.prefs.tom||(S.prefs.eve&&mine(e))));if(!t.length)return '';return `<div class="card" style="border-color:var(--acc)"><h3>${L('Demain','Tomorrow')}</h3>${t.map(e=>`<div class="mem"><span>${esc(e.time)} · ${esc(e.title)}</span>${mine(e)?`<span class="tag ok">${L('Vous êtes inscrit·e','You’re going')}</span>`:`<button class="btn alt sm" data-act="open" data-id="${e.id}">${L('Voir','View')}</button>`}</div>`).join('')}</div>`}
+function card(e,f){const r=S.reg[e.id];return `<button class="card ev${f?' feat':''}" data-act="open" data-id="${e.id}"><div class="t">${f?'★':esc(e.time)}</div><div class="b"><h3>${esc(e.title)}</h3><div class="sub">${f?rng(e)+' · ':''}${esc(e.place)} · <b>${cnt(e)}</b> ${L('participants','going')}</div>${tags(e)}${e.going>=e.cap&&!r?`<span class="tag bad">${L('Complet','Full')}</span>`:''}${r?`<span class="tag ok">${r.status==='in'?L('Vous participez','You’re going'):r.status==='wait'?L('Liste d’attente','Waitlist'):L('Demande envoyée','Request sent')}</span>`:''}</div>${e.posters.length?`<img class="post" alt="" src="${esc(e.posters[0])}">`:''}</button>`}
+function vAgenda(){const l=S.events.filter(e=>!e.hidden&&(e.end||e.date)>=TODAY&&(S.price==='all'||(S.price==='free'?!e.price:e.price))&&(S.cat==='all'||e.tags.includes(S.cat))).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const ch=(k,v,s,c)=>`<button class="chip" data-act="${k}" data-v="${v}" aria-pressed="${c===v}">${s}</button>`;
+let h=brand()+`<h1>Agenda</h1><p class="sub">${L('Prochaines sorties, classées par date.','Upcoming events, sorted by date.')}</p>${notes()}${remind()}<div class="chips" role="group" aria-label="${L('Prix','Price')}">${ch('price','all',L('Tout','All'),S.price)}${ch('price','free',L('Gratuit','Free'),S.price)}${ch('price','paid',L('Payant','Paid'),S.price)}</div><div class="chips" role="group" aria-label="Tags">${ch('cat','all',L('Tous les tags','All tags'),S.cat)}${CATS.map(c=>ch('cat',c,CL(c),S.cat)).join('')}</div>`;
+if(!l.length)return h+`<div class="empty">${L('Aucune sortie ne correspond à ces filtres.','No event matches these filters.')}<br><br><button class="btn alt" data-act="reset">${L('Effacer les filtres','Clear filters')}</button></div>`;
+const fe=l.filter(e=>e.boost);if(fe.length)h+=`<div class="day">${L('À la une','Featured')}</div>`+fe.map(e=>card(e,1)).join('');
+let last='';l.filter(e=>!e.boost).forEach(e=>{if(e.date!==last){h+=`<div class="day">${fmtD(e.date)}</div>`;last=e.date}h+=card(e)});return h}
+
+function vDetail(){const e=S.events.find(x=>x.id===S.open);if(!e){S.view='agenda';return vAgenda()}
+const r=S.reg[e.id],full=e.going>=e.cap,cm=S.comments[e.id]||[],pn=names(e),extra=e.going-pn.length;
+const act=r?`<p><span class="tag ok" style="font-size:15px">${r.status==='in'?L('Vous êtes inscrit·e ('+r.n+' place'+(r.n>1?'s':'')+')','You’re going ('+r.n+' seat'+(r.n>1?'s':'')+')'):r.status==='wait'?L('Vous êtes sur liste d’attente','You’re on the waitlist'):L('Demande envoyée à l’organisateur','Request sent to the organiser')}</span></p><button class="btn bad" data-act="cancel">${L('Annuler ma participation','Cancel my attendance')}</button>`
+:`<div class="row"><span class="stepper fix"><button data-act="n" data-v="-1" aria-label="−">−</button><b aria-live="polite">${S.n}</b><button data-act="n" data-v="1" aria-label="+">+</button></span><button class="btn" data-act="join">${e.vis==='request'?L('Demander à participer','Request to join'):full?L('Rejoindre la liste d’attente','Join the waitlist'):L('Je participe','I’m going')}</button></div>${e.price?`<div class="hint">${L('Total à régler à l’organisateur :','Total to pay the organiser:')} ${e.price*S.n} $</div>`:''}`;
+let h=brand()+`<button class="back" data-act="go" data-v="agenda">← ${L('Retour à l’agenda','Back to agenda')}</button><h1>${esc(e.title)}</h1><div>${tags(e)}</div>
+<div class="card" style="margin-top:14px"><p style="margin:0"><b>${rng(e)}</b>, ${esc(e.time)}<br>${esc(e.place)}<br><span class="sub">${L('Organisé par','Hosted by')} ${esc(e.org)}</span></p>${e.posters.length?`<div class="gal">${e.posters.map(p=>`<img alt="Poster" src="${esc(p)}">`).join('')}</div>`:''}<p class="pre">${esc(e.desc)}</p>${act}
+<p class="row" style="margin-bottom:0"><button class="btn alt sm fix" data-act="ics">${L('Ajouter à mon calendrier','Add to my calendar')}</button><button class="btn alt sm fix" data-act="wa">${L('Partager sur WhatsApp','Share on WhatsApp')}</button>${isAdm()?`<button class="btn alt sm fix" data-act="boost">${e.boost?L('Retirer de la une','Unfeature'):L('Mettre à la une','Feature this')}</button>`:''}<button class="btn bad sm fix" data-act="report">${L('Signaler','Report')}</button></p></div>
+<h2>${L('Participants','Who’s going')} (${cnt(e)})</h2><div class="card">${pn.length?`<div>${pn.map(n=>`<span class="tag">${esc(n)}</span>`).join('')}${extra>0?`<span class="sub"> +${extra} ${L('autres','more')}</span>`:''}</div>`:`<div class="sub">${L('Soyez le premier à vous inscrire.','Be the first to sign up.')}</div>`}</div>`;
+if(e.mine)h+=`<h2>${L('Espace organisateur','Organiser area')}</h2><div class="card">${e.mod==='hidden'?`<p class="tag bad" style="white-space:normal">${L('Annonce masquée par la modération : corrigez-la puis republiez-la, un administrateur la validera.','Hidden by moderation: correct it and resubmit; an administrator will approve it.')}</p>`:e.mod==='review'?`<p class="tag gold" style="white-space:normal">${L('Corrections envoyées : en attente de validation.','Corrections sent: awaiting approval.')}</p>`:''}<p class="acts" style="margin:6px 0 10px"><button class="btn sm" data-act="edit">${e.mod==='hidden'?L('Corriger et republier','Correct and resubmit'):L('Modifier','Edit')}</button><button class="btn bad sm" data-act="delev">${L('Supprimer','Delete')}</button></p>${(S.regsBy[e.id]||[]).filter(r=>r.user_id!==S.me.id).map(r=>`<div class="mem"><span>${esc(nm(r.user_id))} · ${r.seats} ${L('place(s)','seat(s)')}${r.status==='pending'?` <span class="tag gold">${L('demande','request')}</span>`:r.status==='waitlist'?` <span class="tag">${L('attente','waitlist')}</span>`:''}</span>${r.status==='pending'?`<span class="acts"><button class="btn sm" data-act="dec" data-v="ok" data-id="${r.user_id}">${L('Accepter','Accept')}</button><button class="btn bad sm" data-act="dec" data-v="no" data-id="${r.user_id}">${L('Refuser','Decline')}</button></span>`:e.price?`<label class="chk" style="margin:0"><input type="checkbox" data-act="paid" data-id="${r.user_id}"${r.paid?' checked':''}>${L('Payé','Paid')}</label>`:''}</div>`).join('')}<p class="acts" style="margin:12px 0 0"><button class="btn sm" data-act="mailbox">${L('Écrire à tous les inscrits','Message all attendees')}</button></p>${S.mail?`<label for="ml">Message</label><textarea id="ml" rows="3"></textarea><div class="hint">${L('Les e-mails des inscrits restent privés : l’application envoie le message pour vous.','Attendees’ emails stay private: the app sends the message for you.')}</div><p><button class="btn" data-act="sendmail">${L('Envoyer (notification et e-mail)','Send (notification and email)')}</button></p>`:''}</div>`;
+return h+`<h2>${L('Discussion de la sortie','Event discussion')}</h2><div class="card">${cm.length?cm.map(c=>`<div class="msg"><b>${esc(c[0])}</b><br>${esc(c[1])}</div>`).join(''):`<div class="sub">${L('Aucun message pour le moment.','No messages yet.')}</div>`}<div class="row" style="margin-top:10px"><input id="cmt" placeholder="${L('Votre message','Your message')}" aria-label="${L('Votre message','Your message')}"><button class="btn fix" data-act="comment">${L('Envoyer','Send')}</button></div></div>`}
+
+function vCreate(){const d=S.d;return brand()+`<h1>${S.edit?L('Modifier la sortie','Edit event'):L('Nouvelle sortie','New event')}</h1><p class="sub">${L('Rédigez tout ici : date, titre, annonce.','Write everything here: date, title, announcement.')}</p><div class="card">
+<div class="row"><div><label for="dt" style="margin-top:0">Date</label><input id="dt" type="date" data-f="date" value="${d.date}"></div>${d.multi?`<div><label for="de" style="margin-top:0">${L('Jusqu’au','Until')}</label><input id="de" type="date" data-f="end" value="${d.end||d.date}"></div>`:''}</div>
+<label class="chk"><input type="checkbox" data-act="multi"${d.multi?' checked':''}>${L('L’événement dure plusieurs jours','Multi-day event')}</label>
+<label for="tt">${L('Titre','Title')}</label><input id="tt" data-f="title" value="${esc(d.title)}">
+<label>Tags</label><div class="chips wrap">${CATS.map(c=>`<button class="chip" data-act="tag" data-v="${c}" aria-pressed="${d.tags.includes(c)}">${CL(c)}</button>`).join('')}</div>
+<label for="tx">${L('Annonce','Announcement')}</label><div class="emo" role="group" aria-label="Emojis">${EMO.map(m=>`<button data-act="emo" data-v="${m}" aria-label="${m}">${m}</button>`).join('')}</div>
+<textarea id="tx" rows="8" data-f="txt" placeholder="${L('Écrivez votre annonce : heure, lieu, détails… L’heure et le prix sont détectés automatiquement.','Write your announcement: time, place, details… Time and price are detected automatically.')}">${esc(d.txt)}</textarea>
+<label>${L('Affiches (facultatif, 3 maximum)','Posters (optional, up to 3)')}</label><div class="thumbs">${d.posters.map((p,i)=>`<div><img alt="Poster ${i+1}" src="${esc(p)}"><button data-act="rmp" data-id="${i}" aria-label="${L('Retirer','Remove')}">×</button></div>`).join('')}</div>
+${d.posters.length<3?`<input id="pf" type="file" accept="image/*" multiple style="margin-top:8px" aria-label="Posters">`:`<div class="hint">${L('Limite de 3 affiches atteinte.','Limit of 3 posters reached.')}</div>`}
+<details><summary>${L('Plus d’options : lieu, prix, places, visibilité','More options: place, price, seats, visibility')}</summary>
+<label for="pl">${L('Lieu','Place')}</label><input id="pl" data-f="place" value="${esc(d.place)}">
+<label for="tm">${L('Heure (sinon détectée dans l’annonce)','Time (otherwise detected from the text)')}</label><input id="tm" type="time" data-f="time" value="${d.time}">
+<div class="row"><div><label for="pr">${L('Prix ($)','Price ($)')}</label><input id="pr" type="number" min="0" data-f="price" value="${d.price}"></div><div><label for="cp">${L('Places','Seats')}</label><input id="cp" type="number" min="1" data-f="cap" value="${d.cap}"></div></div>
+<label for="vs">${L('Visibilité','Visibility')}</label><select id="vs" data-f="vis">${Object.entries(VIS()).map(([k,v])=>`<option value="${k}"${d.vis===k?' selected':''}>${v}</option>`).join('')}</select></details>
+<p id="er" role="alert" style="color:var(--bad)"></p><button class="btn big" data-act="publish">${S.edit?L('Enregistrer','Save'):L('Publier','Publish')}</button></div>`}
+function vMine(){const m=S.events.filter(e=>S.reg[e.id]||e.mine);return brand()+`<h1>${L('Mes sorties','My events')}</h1>`+(m.length?m.map(e=>`<button class="card ev" data-act="open" data-id="${e.id}"><div class="t">${esc(e.time)}</div><div class="b"><h3>${esc(e.title)}</h3><div class="sub">${rng(e)}</div>${e.mine?`<span class="tag">${L('Je l’organise','I’m hosting')}</span>`:''}${e.mod==='hidden'?`<span class="tag bad">${L('Masquée par la modération','Hidden by moderation')}</span>`:''}${e.mod==='review'?`<span class="tag gold">${L('En attente de validation','Awaiting approval')}</span>`:''}${S.reg[e.id]?`<span class="tag ok">${L('Inscrit·e','Going')}</span><span class="tag">${L('Rappel la veille','Reminder the day before')}</span>`:''}</div></button>`).join(''):`<div class="empty">${L('Vous n’êtes inscrit·e à aucune sortie.','You haven’t signed up for any event.')}</div>`)}
+function vSettings(){const p=S.prefs,sw=(k,l,h)=>`<label class="sw"><span>${l}${h?`<br><span class="hint">${h}</span>`:''}</span><input type="checkbox" data-act="pref" data-v="${k}"${p[k]?' checked':''}></label>`,lc=(c,n)=>`<button class="chip" data-act="lang" data-v="${c}" aria-pressed="${S.lang===c}">${n}</button>`;
+return brand()+`<h1>${L('Réglages','Settings')}</h1><h2>${L('Langue','Language')}</h2><div class="chips">${lc('fr','Français')}${lc('en','English')}</div>
+<h2>${L('Rappels','Reminders')}</h2><div class="card">${sw('eve',L('Rappel la veille de mes sorties','Reminder the day before my events'))}${sw('tom',L('Alerte pour tout événement du lendemain','Alert for any event happening tomorrow'),L('Même sans inscription : une annonce se rate vite.','Even if you haven’t signed up: announcements are easy to miss.'))}${sw('boost',L('Alerte pour les événements à la une','Alert for featured events'))}</div>
+<h2>${L('Nouvelles annonces','New announcements')}</h2><div class="card"><label for="dg" style="margin-top:0">${L('Résumé','Summary')}</label><select id="dg" data-act="digest"><option value="daily"${p.digest==='daily'?' selected':''}>${L('Un résumé par jour','One summary a day')}</option><option value="weekly"${p.digest==='weekly'?' selected':''}>${L('Un résumé par semaine','One summary a week')}</option><option value="off"${p.digest==='off'?' selected':''}>${L('Aucun','None')}</option></select>
+<label>${L('Alerte immédiate pour ces tags','Instant alert for these tags')}</label><div class="chips wrap">${CATS.map(c=>`<button class="chip" data-act="pcat" data-v="${c}" aria-pressed="${p.cats.includes(c)}">${CL(c)}</button>`).join('')}</div></div>
+<h2>${L('Son','Sound')}</h2><div class="card">${sw('sound',L('Son des notifications','Notification sound'),L('Désactivé par défaut : les notifications sont silencieuses.','Off by default: notifications are silent.'))}</div>
+<p><button class="link" data-act="charter">${L('Charte de la communauté','Community charter')}</button></p><p class="sub">${esc(S.me?S.me.email:'')}</p><p><button class="btn bad" data-act="logout">${L('Se déconnecter','Sign out')}</button></p>`}
+
+function dirList(){const q=(S.q||'').toLowerCase(),l=S.team.filter(m=>m.status!=='banned'&&(m.name+' '+m.email).toLowerCase().includes(q));
+return l.length?l.map(m=>`<div class="mem"><span>${esc(m.name)}<br><span class="sub">${esc(m.email)}</span>${m.status==='susp'?`<br><span class="tag bad">${L('Suspendu','Suspended')}</span>`:''}</span>${S.role==='super'&&!m.me?`<div class="acts">${m.status==='susp'?`<button class="btn alt sm" data-act="ms" data-v="ok" data-id="${m.id}">Réactiver</button>`:`<button class="btn alt sm" data-act="ms" data-v="susp" data-id="${m.id}">Suspendre</button>`}<button class="btn bad sm" data-act="ms" data-v="ban" data-id="${m.id}">Bannir</button></div>`:''}</div>`).join(''):`<div class="sub">${L('Aucun membre trouvé.','No member found.')}</div>`}
+function vDir(){return brand()+`<h1>${L('Annuaire des membres','Member directory')}</h1><p class="sub">${L('Visible de tous les membres : nom et adresse e-mail.','Visible to all members: name and email address.')}</p><label class="sr" for="dq">${L('Rechercher','Search')}</label><input id="dq" data-q="1" placeholder="${L('Rechercher un membre','Search for a member')}" value="${esc(S.q||'')}"><div class="card" id="dl" style="margin-top:12px">${dirList()}</div>`}
+function vAdmin(){const T=[['reports','Signalements ('+S.reports.length+')'],['pending','Inscriptions ('+S.pending.length+')'],['review','À valider ('+S.events.filter(e=>e.mod==='review').length+')'],['team','Équipe'],['msg','Message'],['log','Journal']];
+let h=brand()+`<h1>Espace admin</h1><p class="sub">Connecté comme ${S.role==='super'?'administrateur en chef':'administrateur'}.</p><div class="tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" data-act="atab" data-v="${k}" aria-selected="${S.atab===k}">${l}</button>`).join('')}</div>`;
+if(S.atab==='reports')h+=S.reports.length?S.reports.map(r=>`<div class="card"><h3>${esc(r.ev)}</h3><div class="sub">Signalé par ${esc(r.who)} · ${esc(r.why)}</div><p>${esc(r.txt)}</p><div class="acts"><button class="btn alt sm" data-act="rep" data-v="hide" data-id="${r.id}">Masquer (l’annonceur peut corriger)</button><button class="btn bad sm" data-act="rep" data-v="del" data-id="${r.id}">Supprimer (définitif)</button><button class="btn alt sm" data-act="rep" data-v="ign" data-id="${r.id}">Ignorer</button></div></div>`).join(''):`<div class="empty">Aucun signalement en attente.</div>`;
+if(S.atab==='pending')h+=S.pending.length?S.pending.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="sub">${esc(p.mail)} · ${esc(p.ph)}</div><p><b>Connaît Philadelphos par :</b> ${esc(p.how)}</p><p class="acts" style="margin-bottom:0"><button class="btn sm" data-act="pen" data-v="ok" data-id="${p.id}">Approuver</button><button class="btn bad sm" data-act="pen" data-v="no" data-id="${p.id}">Refuser</button></p></div>`).join(''):`<div class="empty">Aucune inscription en attente.</div>`;
+if(S.atab==='team')h+=`<div class="card">`+S.team.filter(m=>m.status!=='banned').map(m=>{let a='';if(S.role==='super'&&!m.me){a=m.role==='member'?`<button class="btn sm" data-act="tm" data-v="promote" data-id="${m.id}">Nommer admin</button>`:`<button class="btn bad sm" data-act="tm" data-v="revoke" data-id="${m.id}">Retirer les droits</button>`;if(m.role==='admin')a+=`<button class="btn alt sm" data-act="tm" data-v="transfer" data-id="${m.id}">Transférer le rôle en chef</button>`}else if(!m.me&&S.role==='admin')a=`<span class="sub">Réservé à l’admin en chef</span>`;
+return `<div class="mem"><span>${esc(m.name)}${m.me?L(' (vous)',' (you)'):''}<br><span class="sub">${esc(m.email)} · ${esc(m.ph)}</span><br><span class="tag ${m.role==='member'?'':'gold'}">${{super:'Admin en chef',admin:'Admin',member:'Membre'}[m.role]}</span></span><div class="acts">${a}</div></div>`}).join('')+`</div><p class="hint">Les numéros ne sont visibles que des administrateurs. Seul l’admin en chef nomme ou révoque ; il ne peut pas se retirer ses droits sans transférer son rôle.</p>`+(S.team.some(m=>m.status==='banned')?`<h2>Membres bannis</h2><div class="card">${S.team.filter(m=>m.status==='banned').map(m=>`<div class="mem"><span>${esc(m.name)}<br><span class="sub">${esc(m.email)}</span></span>${S.role==='super'?`<button class="btn alt sm" data-act="ms" data-v="unban" data-id="${m.id}">Lever le bannissement</button>`:''}</div>`).join('')}</div>`:'');
+if(S.atab==='msg')h+=`<div class="card"><p class="sub">Le message s’affiche en plein écran chez tous les membres et bloque l’application jusqu’à ce qu’ils touchent « J’ai lu et compris ».</p>${S.role==='super'?`<label for="mt">Titre</label><input id="mt"><label for="mx">Message</label><textarea id="mx" rows="5"></textarea><p><button class="btn" data-act="bcsend">Envoyer à tous les membres</button></p>`:`<p class="hint">Réservé à l’administrateur en chef.</p>`}</div>`;
+if(S.atab==='review'){const r=S.events.filter(e=>e.mod==='review');h+=r.length?r.map(e=>`<div class="card"><h3>${esc(e.title)}</h3><div class="sub">Annonce corrigée par ${esc(e.org)}</div><p class="pre">${esc(e.desc)}</p><p class="acts" style="margin-bottom:0"><button class="btn sm" data-act="rev" data-v="ok" data-id="${e.id}">Approuver la republication</button><button class="btn bad sm" data-act="rev" data-v="no" data-id="${e.id}">Supprimer</button></p></div>`).join(''):`<div class="empty">Aucune annonce corrigée en attente.</div>`}
+if(S.atab==='log')h+=`<div class="card">${S.log.length?S.log.map(l=>`<div class="mem">${esc(l)}</div>`).join(''):'<div class="sub">Aucune action pour le moment.</div>'}</div>`;return h}
+
+function render(){const y=window.scrollY,v=S.view,pub=['lang','signup','wait','charter','login','confirm','reset','blocked','loading'].includes(v),lock=!pub&&S.bc.length;
+const b={lang:vLang,login:vLogin,confirm:vConfirm,reset:vReset,blocked:vBlocked,loading:vLoading,signup:vSignup,wait:vWait,charter:vCharter,agenda:vAgenda,detail:vDetail,create:vCreate,mine:vMine,settings:vSettings,dir:vDir,admin:()=>isAdm()?vAdmin():vAgenda()}[v]();
+document.documentElement.lang=S.lang;$('#app').innerHTML=`<div${lock?' inert':''}>${demoBar()}${b}${pub?'':nav()}</div>`+(lock?ovl():'');
+window.scrollTo(0,S.lv===v?y:0);S.lv=v;const f=$('.ov button');if(f)f.focus()}
+
+function names(e){return (S.regsBy[e.id]||[]).filter(r=>r.status==='going').map(r=>r.user_id===S.me.id?L('Vous','You'):nm(r.user_id))}
+const notes=()=>S.notes.length?`<div class="card" style="border-color:var(--acc)"><h3>Notifications</h3>${S.notes.map(n=>`<div class="msg"><b>${esc(n.title)}</b><br>${esc(n.body)}</div>`).join('')}<p style="margin:10px 0 0"><button class="btn alt sm" data-act="readn">${L('Marquer comme lues','Mark as read')}</button></p></div>`:'';
+function vLang(){return brand(1)+`<div class="card" style="margin-top:20px;text-align:center"><p>Choisissez votre langue<br><span class="sub">Choose your language</span></p><button class="btn big" data-act="lang" data-v="fr">Français</button><button class="btn big alt" data-act="lang" data-v="en">English</button></div>`}
+function vLoading(){return brand(1)+`<p class="empty">…</p>`}
+function vLogin(){const u=S.li;return brand(1)+`<h1>${L('Connexion','Sign in')}</h1><div class="card"><label for="lem" style="margin-top:0">${L('Adresse e-mail','Email address')}</label><input id="lem" type="email" autocomplete="email" data-l="em" value="${esc(u.em)}"><label for="lpw">${L('Mot de passe','Password')}</label><input id="lpw" type="password" autocomplete="current-password" data-l="pw" value="${esc(u.pw)}"><p id="er" role="alert" style="color:var(--bad);margin:8px 0 0"></p><button class="btn big" data-act="login">${L('Se connecter','Sign in')}</button><p style="text-align:center;margin-bottom:0"><button class="link" data-act="forgot">${L('Mot de passe oublié ?','Forgot your password?')}</button><br><button class="link" data-act="go" data-v="signup">${L('Créer un compte','Create an account')}</button> · <button class="link" data-act="lang" data-v="${S.lang==='fr'?'en':'fr'}">${S.lang==='fr'?'English':'Français'}</button></p></div>`}
+function vConfirm(){return brand()+`<h1>${L('Vérifiez vos e-mails','Check your email')}</h1><div class="card"><p>${L('Un lien de confirmation a été envoyé à','A confirmation link was sent to')} <b>${esc(S.li.em)}</b>. ${L('Pensez à regarder dans les courriers indésirables. Après confirmation, votre demande sera examinée par un modérateur.','Please check your spam folder too. Once confirmed, your request will be reviewed by a moderator.')}</p><button class="btn" data-act="go" data-v="login">${L('Retour à la connexion','Back to sign in')}</button></div>`}
+function vReset(){return brand()+`<h1>${L('Nouveau mot de passe','New password')}</h1><div class="card"><label for="npw" style="margin-top:0">${L('Mot de passe (8 caractères minimum)','Password (8 characters minimum)')}</label><input id="npw" type="password" autocomplete="new-password" data-l="pw"><p id="er" role="alert" style="color:var(--bad)"></p><button class="btn big" data-act="newpass">${L('Enregistrer','Save')}</button></div>`}
+function vWait(){return brand()+`<h1>${L('Demande en cours d’examen','Request under review')}</h1><div class="card"><p>${L('Un modérateur examine votre inscription. Vous pourrez accéder à l’agenda dès qu’elle sera validée.','A moderator is reviewing your registration. You will get access to the agenda once it is approved.')}</p><div class="row"><button class="btn" data-act="refresh">${L('Actualiser','Refresh')}</button><button class="btn alt" data-act="logout">${L('Se déconnecter','Sign out')}</button></div></div>`}
+function vBlocked(){const s=S.me&&S.me.status;return brand()+`<h1>${s==='suspended'?L('Compte suspendu','Account suspended'):s==='rejected'?L('Demande non retenue','Request declined'):L('Accès retiré','Access removed')}</h1><div class="card"><p>${L('Pour toute question, contactez les administrateurs de Philadelphos.','For any question, please contact the Philadelphos administrators.')}</p><button class="btn alt" data-act="logout">${L('Se déconnecter','Sign out')}</button></div>`}
+function icsFile(e){const d=s=>s.replace(/-/g,''),esc2=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),t=/^\d\d:\d\d$/.test(e.time)?e.time.replace(':','')+'00':null,nx=new Date((e.end||e.date)+'T12:00');nx.setDate(nx.getDate()+1);
+const when=t?`DTSTART:${d(e.date)}T${t}`:`DTSTART;VALUE=DATE:${d(e.date)}\r\nDTEND;VALUE=DATE:${d(iso(nx))}`;
+const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Philadelphos//FR','BEGIN:VEVENT','UID:'+e.id+'@philadelphos',when,'SUMMARY:'+esc2(e.title),'LOCATION:'+esc2(e.place),'DESCRIPTION:'+esc2(e.desc),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='philadelphos.ics';document.body.append(a);a.click();a.remove()}
+const errMsg=e=>{const m=(e&&e.message)||'',k=[['FORBIDDEN',L('Action non autorisée.','Not allowed.')],['row-level security',L('Action non autorisée.','Not allowed.')],['PAST',L('Cette sortie est passée.','This event is over.')],['ALREADY',L('Vous êtes déjà inscrit·e.','You are already registered.')],['NOT_INVITED',L('Sortie sur invitation.','Invitation only.')],['duplicate key',L('Déjà enregistré.','Already done.')],['Failed to fetch',L('Connexion impossible. Réessayez.','Cannot connect. Please retry.')]].find(x=>m.includes(x[0]));return k?k[1]:(m||'Erreur')};
+async function load(){const adm=S.role!=='member',none=Promise.resolve({data:[],error:null});
+const [ev,rg,dr,cm,bc,nt,pf,pr,rp,au]=await Promise.all([
+ sb.from('events').select('*').order('start_date'),sb.from('registrations').select('*'),sb.from('member_directory').select('*'),
+ sb.from('comments').select('*').order('created_at'),sb.rpc('unread_broadcasts'),
+ sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(20),
+ sb.from('user_prefs').select('prefs').maybeSingle(),
+ adm?sb.from('profiles').select('*'):none,adm?sb.from('reports').select('*').eq('status','open'):none,
+ adm?sb.from('audit_log').select('*').order('created_at',{ascending:false}).limit(60):none]);
+const bad=[ev,rg,dr,cm,bc,nt,pr,rp,au].find(r=>r.error);if(bad){toast(errMsg(bad.error));return false}
+S.dir={};(dr.data||[]).forEach(m=>S.dir[m.id]=m);S.all={};(pr.data||[]).forEach(m=>S.all[m.id]=m);
+S.regsBy={};S.reg={};(rg.data||[]).forEach(r=>{(S.regsBy[r.event_id]=S.regsBy[r.event_id]||[]).push(r);if(r.user_id===S.me.id)S.reg[r.event_id]={n:r.seats,status:{going:'in',waitlist:'wait',pending:'pend'}[r.status]}});
+S.events=(ev.data||[]).map(e=>({id:e.id,title:e.title,date:e.start_date,end:e.end_date||'',time:e.time_text,place:e.place||L('Voir l’annonce','See announcement'),tags:e.tags,cat:e.tags[0],price:+e.price,vis:e.visibility,cap:e.capacity||99,
+ going:(S.regsBy[e.id]||[]).filter(r=>r.status==='going').reduce((s,r)=>s+r.seats,0),org:nm(e.author),desc:e.description,posters:e.posters||[],boost:e.boosted,mod:e.moderation==='live'?'':e.moderation,hidden:e.moderation!=='live',mine:e.author===S.me.id,author:e.author}));
+S.comments={};(cm.data||[]).forEach(c=>(S.comments[c.event_id]=S.comments[c.event_id]||[]).push([nm(c.author)+(c.kind==='organiser'?' · '+L('organisateur','organiser'):''),c.body]));
+S.bc=(bc.data||[]).map(b=>({id:b.id,t:b.title,x:b.body}));S.notes=nt.data||[];
+S.prefs=Object.assign({eve:true,tom:true,boost:true,sound:false,digest:'daily',cats:[]},pf.data&&pf.data.prefs||{});
+if(adm){const st={active:'ok',suspended:'susp',banned:'banned'};
+ S.pending=(pr.data||[]).filter(p=>p.status==='pending').map(p=>({id:p.id,name:p.first_name+' '+p.last_name,mail:p.email,ph:p.phone,how:p.how_known}));
+ S.team=(pr.data||[]).filter(p=>st[p.status]).map(p=>({id:p.id,name:p.first_name+' '+p.last_name,role:p.role,ph:p.phone,email:p.email,status:st[p.status],me:p.id===S.me.id}));
+ S.reports=(rp.data||[]).map(r=>{const e=S.events.find(x=>x.id===r.event_id);return {id:r.id,ev:e?e.title:'?',who:nm(r.reporter),why:r.reason,txt:''}});
+ S.log=(au.data||[]).map(a=>new Date(a.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' – '+a.action+' '+(S.all[a.detail]?full(a.detail):a.detail||''))}
+else{S.pending=[];S.reports=[];S.log=[];S.team=(dr.data||[]).map(m=>({id:m.id,name:m.first_name+' '+m.last_name,role:'member',ph:'',email:m.email,status:m.status==='suspended'?'susp':'ok',me:m.id===S.me.id}))}
+return true}
+async function boot(){S.view='loading';render();
+const {data:{session}}=await sb.auth.getSession();
+if(!session){S.view=ls('lang')?'login':'lang';render();return}
+const {data:me,error}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+if(error||!me){await sb.auth.signOut();S.view='login';render();toast(error?errMsg(error):L('Compte introuvable.','Account not found.'));return}
+S.me=me;S.role=me.role;S.lang=me.lang||S.lang;
+if(me.status==='pending')S.view='wait';else if(me.status!=='active')S.view='blocked';else{await load();S.view='agenda'}
+if(S.recover)S.view='reset';render()}
+async function shrink(f){const bm=await createImageBitmap(f),k=Math.min(1,1200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);let q=.85,b;do{b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.15}while(b&&b.size>1000000&&q>.2);if(!b||b.size>1000000)throw new Error('big');return b}
+const savePrefs=async()=>{const {error}=await sb.from('user_prefs').upsert({user_id:S.me.id,prefs:S.prefs});if(error)toast(errMsg(error))};
+document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-act]');if(!t||t.tagName==='SELECT')return;
+const a=t.dataset.act,v=t.dataset.v,id=t.dataset.id,e=S.events.find(x=>x.id===S.open),G=i=>($('#'+i)||{value:''}).value.trim(),
+R=async(fn,args,msg)=>{const {error}=await sb.rpc(fn,args);if(error){toast(errMsg(error));return false}await load();render();if(msg)toast(msg);return true},
+done=async m=>{await load();render();if(m)toast(m)};
+if(a==='lang'){S.lang=v;try{localStorage.setItem('lang',v)}catch(x){}if(S.view==='lang')S.view='login';else if(S.me)sb.rpc('update_my_lang',{p_lang:v});render()}
+else if(a==='go'){if(S.edit&&v!=='create'){S.edit=null;S.d=newDraft()}S.view=v;render()}
+else if(a==='charter'){S.back=S.view;S.view='charter';render()}
+else if(a==='price'||a==='cat'){S[a]=v;render()}
+else if(a==='reset'){S.price='all';S.cat='all';render()}
+else if(a==='open'){S.open=id;S.n=1;S.mail=false;S.view='detail';render()}
+else if(a==='atab'){S.atab=v;render()}
+else if(a==='n'){S.n=Math.max(1,Math.min(4,S.n+ +v));render()}
+else if(a==='refresh')await boot();
+else if(a==='logout'){await sb.auth.signOut();Object.assign(S,{me:null,role:'member',events:[],reg:{},regsBy:{},comments:{},reports:[],pending:[],team:[],log:[],dir:{},all:{},bc:[],notes:[],d:newDraft(),edit:null,view:'login'});render()}
+else if(a==='login'){const er=$('#er');if(!S.li.em.trim()||!S.li.pw){er.textContent=L('Saisissez votre e-mail et votre mot de passe.','Please enter your email and password.');return}
+ t.disabled=true;const {error}=await sb.auth.signInWithPassword({email:S.li.em.trim(),password:S.li.pw});
+ if(error){t.disabled=false;er.textContent=/confirm/i.test(error.message)?L('Confirmez d’abord votre adresse e-mail (lien reçu par e-mail).','Please confirm your email address first (link sent by email).'):L('E-mail ou mot de passe incorrect.','Incorrect email or password.');return}
+ S.li.pw='';await boot()}
+else if(a==='forgot'){if(!S.li.em.trim()){$('#er').textContent=L('Saisissez d’abord votre e-mail.','Enter your email first.');return}
+ await sb.auth.resetPasswordForEmail(S.li.em.trim(),{redirectTo:location.origin+location.pathname});toast(L('Si un compte existe, un e-mail de réinitialisation a été envoyé.','If an account exists, a reset email has been sent.'))}
+else if(a==='newpass'){const er=$('#er');if((S.li.pw||'').length<8){er.textContent=L('8 caractères minimum.','8 characters minimum.');return}
+ const {error}=await sb.auth.updateUser({password:S.li.pw});if(error){er.textContent=errMsg(error);return}S.li.pw='';S.recover=false;history.replaceState(null,'',location.pathname);await boot();toast(L('Mot de passe modifié.','Password updated.'))}
+else if(a==='signup'){const u=S.su,er=$('#er'),m=x=>{er.textContent=x};
+ if(!u.fn.trim()||!u.ln.trim())m(L('Renseignez votre prénom et votre nom.','Please enter your first and last name.'));
+ else if(!/^\S+@\S+\.\S+$/.test(u.em.trim()))m(L('Saisissez une adresse e-mail valide.','Please enter a valid email address.'));
+ else if((u.pw||'').length<8)m(L('Mot de passe : 8 caractères minimum.','Password: 8 characters minimum.'));
+ else if(!/^\+?[\d\s().-]{7,25}$/.test(u.ph.trim()))m(L('Saisissez un numéro de téléphone valide (ex. +961 70 123 456).','Please enter a valid phone number (e.g. +961 70 123 456).'));
+ else if(!u.how.trim()||u.how.trim().length<3)m(L('Indiquez comment ou par qui vous avez connu Philadelphos.','Please tell us how, or through whom, you heard about Philadelphos.'));
+ else if(!u.cd.trim())m(L('Saisissez le code d’invitation.','Please enter the invitation code.'));
+ else if(!u.ck)m(L('Acceptez la charte pour continuer.','Please accept the charter to continue.'));
+ else{t.disabled=true;const {data,error}=await sb.auth.signUp({email:u.em.trim(),password:u.pw,options:{emailRedirectTo:location.origin+location.pathname,data:{first_name:u.fn.trim(),last_name:u.ln.trim(),phone:u.ph.trim(),how_known:u.how.trim(),invite_code:u.cd.trim(),lang:S.lang}}});
+  if(error){t.disabled=false;m(/Database error|invite/i.test(error.message)?L('Code d’invitation incorrect, ou informations invalides.','Incorrect invitation code, or invalid details.'):/registered/i.test(error.message)?L('Cette adresse a déjà un compte : connectez-vous.','This address already has an account: please sign in.'):errMsg(error));return}
+  if(data.user&&data.user.identities&&data.user.identities.length===0){t.disabled=false;m(L('Cette adresse a déjà un compte : connectez-vous.','This address already has an account: please sign in.'));return}
+  S.li.em=u.em.trim();S.su=newSu();if(data.session)await boot();else{S.view='confirm';render()}}}
+else if(a==='join'){const ok=await R('join_event',{p_event:e.id,p_seats:S.n});if(ok){const r=S.reg[e.id]||{};toast(r.status==='pend'?L('Demande envoyée à ','Request sent to ')+e.org:r.status==='wait'?L('Ajouté·e à la liste d’attente','Added to the waitlist'):L('Inscription confirmée','You’re in'))}}
+else if(a==='cancel')await R('cancel_registration',{p_event:e.id},L('Participation annulée','Attendance cancelled'));
+else if(a==='comment'){const x=G('cmt');if(x){const {error}=await sb.from('comments').insert({event_id:e.id,author:S.me.id,body:x});if(error)toast(errMsg(error));else await done()}}
+else if(a==='report'){const why=prompt(L('Pourquoi signalez-vous cette annonce ?','Why are you reporting this announcement?'));if(why&&why.trim()){const {error}=await sb.from('reports').insert({event_id:e.id,reporter:S.me.id,reason:why.trim()});toast(error?errMsg(error):L('Signalement transmis aux admins','Report sent to the admins'))}}
+else if(a==='ics')icsFile(e);
+else if(a==='wa')window.open('https://wa.me/?text='+encodeURIComponent(e.title+'\n'+rng(e)+' · '+e.time+'\n'+e.place+'\n'+location.href.split('#')[0]),'_blank');
+else if(a==='mailbox'){S.mail=!S.mail;render()}
+else if(a==='sendmail'){const x=G('ml');if(x){S.mail=false;await R('message_attendees',{p_event:e.id,p_body:x},L('Message envoyé aux inscrits','Message sent to attendees'))}}
+else if(a==='paid')await R('set_paid',{p_event:e.id,p_user:id,p_paid:t.checked});
+else if(a==='dec')await R('decide_registration',{p_event:e.id,p_user:id,p_ok:v==='ok'});
+else if(a==='boost')await R('moderate_event',{p_event:e.id,p_action:e.boost?'unboost':'boost'},e.boost?L('Retirée de la une','Unfeatured'):L('Mise à la une','Featured'));
+else if(a==='multi'){S.d.multi=t.checked;S.d.end=S.d.end||S.d.date;render()}
+else if(a==='tag'){const x=S.d.tags,i=x.indexOf(v);i<0?x.push(v):x.splice(i,1);render()}
+else if(a==='rmp'){S.d.posters.splice(+id,1);render()}
+else if(a==='emo'){const x=$('#tx'),p=x.selectionStart==null?x.value.length:x.selectionStart,q=x.selectionEnd==null?p:x.selectionEnd;x.value=x.value.slice(0,p)+v+x.value.slice(q);S.d.txt=x.value;x.focus();x.setSelectionRange(p+v.length,p+v.length)}
+else if(a==='pref'){S.prefs[v]=t.checked;savePrefs();toast(L('Préférence enregistrée','Preference saved'))}
+else if(a==='pcat'){const x=S.prefs.cats,i=x.indexOf(v);i<0?x.push(v):x.splice(i,1);savePrefs();render()}
+else if(a==='readn'){await sb.from('notifications').update({read:true}).eq('read',false);await done()}
+else if(a==='edit'){S.d={date:e.date,end:e.end||'',time:/^\d\d:\d\d$/.test(e.time)?e.time:'',multi:!!multi(e),title:e.title,tags:e.tags.slice(),txt:e.desc,place:/^(Voir l’annonce|See announcement)$/.test(e.place)?'':e.place,price:String(e.price),cap:e.cap>=99?'':String(e.cap),vis:e.vis,posters:e.posters.slice()};S.edit=e.id;S.view='create';render()}
+else if(a==='delev'){if(!confirm(L('Supprimer définitivement cette annonce ? Les inscrits seront prévenus.','Permanently delete this announcement? Attendees will be notified.')))return;const {error}=await sb.from('events').delete().eq('id',e.id);if(error){toast(errMsg(error));return}S.view='mine';await done(L('Annonce supprimée','Announcement deleted'))}
+else if(a==='publish'){const d=S.d,er=$('#er');if(!d.title.trim()||!d.txt.trim()){er.textContent=L('Ajoutez un titre et rédigez l’annonce.','Add a title and write the announcement.');return}
+ const tm=d.txt.match(/(\d{1,2})\s*[hH:]\s*(\d{2})?/),pm=d.txt.match(/(\d+)\s*(\$|€|usd|dollars?)/i),pr=d.price!==''&&!isNaN(+d.price)?Math.max(0,+d.price):(pm?+pm[1]:0);
+ const row={title:d.title.trim(),description:d.txt.trim(),start_date:d.date,end_date:d.multi&&d.end>d.date?d.end:null,time_text:d.time||(tm?tm[1].padStart(2,'0')+':'+(tm[2]||'00'):L('À préciser','TBC')),place:d.place.trim(),tags:d.tags.length?d.tags:['out'],price:pr,visibility:d.vis,capacity:+d.cap||null,posters:d.posters};
+ const old=S.edit&&S.events.find(x=>x.id===S.edit);t.disabled=true;
+ const r=S.edit?await sb.from('events').update(row).eq('id',S.edit):await sb.from('events').insert({...row,author:S.me.id});
+ if(r.error){t.disabled=false;er.textContent=errMsg(r.error);return}
+ const hid=old&&old.mod==='hidden';S.edit=null;S.d=newDraft();S.view=old?'mine':'agenda';
+ await done(hid?L('Envoyée aux administrateurs pour validation','Sent to the administrators for approval'):old?L('Annonce modifiée : les inscrits sont prévenus','Event updated: attendees are notified'):L('Sortie publiée','Event published'))}
+else if(a==='ack'){const b=S.bc.shift();await sb.rpc('ack_broadcast',{p_id:b.id});render()}
+else if(a==='bcsend'){const tt=G('mt'),x=G('mx');if(!tt||!x){toast('Titre et message requis');return}await R('send_broadcast',{p_title:tt,p_body:x},'Message envoyé à tous les membres')}
+else if(a==='rep'){let why=null;if(v!=='ign'){why=prompt('Motif (communiqué à l’auteur) :');if(why===null)return}await R('resolve_report',{p_report:id,p_action:v==='hide'?'hide':v==='del'?'delete':'ignore',p_reason:why},'Action enregistrée')}
+else if(a==='rev'){let why=null;if(v==='no'){why=prompt('Motif (communiqué à l’auteur) :');if(why===null)return}await R('moderate_event',{p_event:id,p_action:v==='ok'?'approve':'reject',p_reason:why},'Décision enregistrée')}
+else if(a==='pen')await R('review_member',{p_user:id,p_ok:v==='ok'},v==='ok'?'Membre approuvé':'Inscription refusée');
+else if(a==='ms'){if(v==='ban'&&!confirm('Bannir ce membre ? Ses annonces seront masquées et son accès supprimé.'))return;await R('set_member_status',{p_user:id,p_status:v==='susp'?'suspended':v==='ban'?'banned':'active'},'Statut du membre mis à jour')}
+else if(a==='tm'){if(v==='transfer'){if(!confirm('Transférer le rôle d’administrateur en chef ? Vous deviendrez simple administrateur.'))return;const {error}=await sb.rpc('transfer_super',{p_user:id});if(error){toast(errMsg(error));return}await boot();toast('Rôle transféré')}
+ else await R('set_member_role',{p_user:id,p_role:v==='promote'?'admin':'member'},'Équipe mise à jour')}});
+document.addEventListener('change',async ev=>{const t=ev.target;
+if(t.dataset.act==='digest'){S.prefs.digest=t.value;savePrefs();toast(L('Préférence enregistrée','Preference saved'))}
+else if(t.id==='pf'){for(const f of [...t.files].slice(0,3-S.d.posters.length)){try{const b=await shrink(f),p=S.me.id+'/'+crypto.randomUUID()+'.jpg',{error}=await sb.storage.from('posters').upload(p,b,{contentType:'image/jpeg'});if(error)throw error;S.d.posters.push(sb.storage.from('posters').getPublicUrl(p).data.publicUrl)}catch(x){toast(L('Image refusée (1 Mo maximum, formats courants).','Image rejected (1 MB max, common formats).'))}}render()}});
+document.addEventListener('input',ev=>{const t=ev.target,f=t.dataset.f,s=t.dataset.s,l=t.dataset.l;if(t.dataset.q){S.q=t.value;$('#dl').innerHTML=dirList();return}if(f)S.d[f]=t.value;if(s)S.su[s]=t.type==='checkbox'?t.checked:t.value;if(l)S.li[l]=t.value});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S.view==='wait')boot();else if(S.me&&S.me.status==='active'&&['agenda','mine','dir','admin'].includes(S.view))load().then(()=>render())});
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){S.recover=true;if(S.me)boot()}});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+boot();
+</script>
+</body>
+</html>

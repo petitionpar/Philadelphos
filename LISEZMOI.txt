@@ -1,0 +1,12 @@
+PHILADELPHOS : version réelle
+
+Fichiers à mettre en ligne sur GitHub (tout SAUF le dossier "supabase") :
+  index.html            l'application
+  config.js             adresse et clé PUBLIQUES de votre projet Supabase
+  manifest.webmanifest  permet l'installation sur le téléphone
+  sw.js                 fonctionnement rapide et hors connexion partielle
+  vendor/               bibliothèque officielle Supabase (copie locale)
+  icons/                icône de l'application (le temple)
+
+À GARDER SUR VOTRE ORDINATEUR, NE JAMAIS PUBLIER :
+  supabase/             schéma de la base (contient votre code d'invitation)
